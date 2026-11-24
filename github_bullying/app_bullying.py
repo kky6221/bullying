@@ -70,7 +70,7 @@ class VotingEnsembleClassifier(BaseEstimator, ClassifierMixin):
 
 # Page settings
 st.set_page_config(
-    page_title="Adolescent Bullying risk Prediction Using Behavioral Characteristics",
+    page_title="Adolescent Risk of Bullying Victimization Prediction",
     page_icon="🛡️",
     layout="centered",
 )
@@ -104,17 +104,17 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.title("Adolescent Bullying risk Prediction Using Behavioral Characteristics")
+st.title("Adolescent Risk of Bullying victimization Prediction")
 st.markdown(
-    '<div class="app-subtitle">A research-based tool for predicting bullying risk using behavioral characteristics.</div>',
+    '<div class="app-subtitle">A research-based tool for predicting risk of bullying victimization.</div>',
     unsafe_allow_html=True,
 )
 
 with st.container(border=True):
     st.markdown("#### Before you begin")
     st.write(
-        "This tool uses machine learning models to estimate the likelihood of bullying risk among adolescents based on their behavioral characteristics."
-        " It is used for research and educational purposes and should not be interpreted as a definitive assessment of individual bullying risk."
+        "This tool uses machine learning models to estimate the likelihood of bullying victimization among adolescents based on their diverse characteristics."
+        " It is used for research and educational purposes and should not be interpreted as a definitive assessment of individual risk of bullying victimization."
     )
 
 # Load final ensemble LightGBM+RF model and feature order
@@ -176,8 +176,8 @@ BMI = {"Underweight": 1, "Normal": 2, "Overweight": 3, "Obese": 4}[bmi_label]
 sadness_label = st.selectbox("Sadness and despair", ["No", "Yes"])
 Sadness_and_despair = {"No": 0, "Yes": 1}[sadness_label]
 
-body_label = st.selectbox("Subjective body shape perception", ["Thin", "Normal", "Obese"])
-Subjective_body_shape_perception = {"Thin": 1, "Normal": 2, "Obese": 3}[body_label]
+body_label = st.selectbox("Body weight perception", ["underweight", "Normal", "Overweight"])
+Body_weight_perception = {"Underweight": 1, "Normal": 2, "Overweight": 3}[body_label]
 
 smoking_label = st.selectbox("Smoking status", ["Non-smoker", "Smoker"])
 Smoking_status = {"Non-smoker": 0, "Smoker": 1}[smoking_label]
@@ -191,8 +191,8 @@ Screentime_status = {"Low": 0, "High": 1}[screentime_label]
 pa_label = st.selectbox("Physical activity", ["Infrequent", "Adequate"])
 Physical_activity = {"Infrequent": 0, "Adequate": 1}[pa_label]
 
-sleep_label = st.selectbox("Recommended sleep duration", ["No", "Yes"])
-Recommended_sleep_duration = {"No": 0, "Yes": 1}[sleep_label]
+sleep_label = st.selectbox("Sleep duration", ["<8 or >10 hours", "8-10 hours"])
+Sleep_duration = {"<8 or >10 hours": 0, "8-10 hours": 1}[sleep_label]
 
 # Reproduce the one-hot encoding used for model training
 raw_values = {
@@ -203,12 +203,12 @@ raw_values = {
     "Academic_achievement": Academic_achievement,
     "Household_income": Household_income,
     "Sadness_and_despair": Sadness_and_despair,
-    "Self_weight": Subjective_body_shape_perception,
+    "Self_weight": Body_weight_perception,
     "Smoking_status": Smoking_status,
     "Alcohol_consumption": Alcohol_consumption,
     "Screentime_status": Screentime_status,
     "Exercise_status": Physical_activity,
-    "Sleep_duration": Recommended_sleep_duration
+    "Sleep_duration": Sleep_duration
 }
 
 def encode_input(values, ordered_features):
@@ -247,7 +247,7 @@ if st.button("Predict probability", type="primary", use_container_width=True):
         with st.container(border=True):
             st.markdown("#### What this means")
             st.write(
-                "This percentage is the model-estimated probability of behavioral characteristics-related bullying risk "
+                "This percentage is the model-estimated probability of multiple characteristics-related risk of bullying victimization "
                 "based on the information entered above. A higher percentage indicates a higher predicted probability."
             )
 
@@ -261,12 +261,12 @@ if st.button("Predict probability", type="primary", use_container_width=True):
                     "Household income": income_label,
                     "BMI group": bmi_label,
                     "Sadness and despair": sadness_label,
-                    "Subjective body shape perception": body_label,
+                    "Body weight perception": body_label,
                     "Smoking status": smoking_label,
                     "Alcohol consumption": alcohol_label,
                     "Screentime status": screentime_label,
                     "Physical activity": pa_label,
-                    "Recommended sleep duration": sleep_label
+                    "Sleep duration": sleep_label
                 }
             ])
             st.dataframe(display_df, use_container_width=True, hide_index=True)
