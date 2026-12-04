@@ -113,7 +113,7 @@ st.markdown(
 with st.container(border=True):
     st.markdown("#### Before you begin")
     st.write(
-        "This tool uses machine learning models to estimate the likelihood of bullying victimization among adolescents based on their diverse characteristics."
+        "This tool uses prediction models to estimate the likelihood of bullying victimization among adolescents based on their diverse characteristics."
         " It is used for research and educational purposes and should not be interpreted as a definitive assessment of individual risk of bullying victimization."
     )
 
@@ -167,16 +167,16 @@ Region = {"Urban": 1, "Rural": 2}[region_label]
 academic_label = st.selectbox("Academic achievement", ["Low", "Lower-middle", "Middle", "Upper-middle", "High"])
 Academic_achievement = {"Low": 1, "Lower-middle": 2, "Middle": 3, "Upper-middle": 4, "High": 5}[academic_label]
 
-income_label = st.selectbox("Household income", ["Low", "Lower-middle", "Middle", "Upper-middle", "High"])
+income_label = st.selectbox("Household income levels", ["Low", "Lower-middle", "Middle", "Upper-middle", "High"])
 Household_income = {"Low": 1, "Lower-middle": 2, "Middle": 3, "Upper-middle": 4, "High": 5}[income_label]
 
-bmi_label = st.selectbox("BMI group", ["Underweight", "Normal", "Overweight", "Obese"])
-BMI = {"Underweight": 1, "Normal": 2, "Overweight": 3, "Obese": 4}[bmi_label]
+bmi_label = st.selectbox("BMI", ["Underweight", "Normal weight", "Overweight", "Obese"])
+BMI = {"Underweight": 1, "Normal weight": 2, "Overweight": 3, "Obese": 4}[bmi_label]
 
-sadness_label = st.selectbox("Sadness and despair", ["No", "Yes"])
+sadness_label = st.selectbox("Sadness or despair", ["No", "Yes"])
 Sadness_and_despair = {"No": 0, "Yes": 1}[sadness_label]
 
-body_label = st.selectbox("Body weight perception", ["Underweight", "Normal weight", "Overweight"])
+body_label = st.selectbox("Body weight perception", ["Underweight", "Normal", "Overweight"])
 Body_weight_perception = {"Underweight": 1, "Normal weight": 2, "Overweight": 3}[body_label]
 
 smoking_label = st.selectbox("Smoking status", ["Non-smoker", "Smoker"])
@@ -258,9 +258,9 @@ if st.button("Predict probability", type="primary", use_container_width=True):
                     "Grade": grade_label,
                     "Region of residence": region_label,
                     "Academic achievement": academic_label,
-                    "Household income": income_label,
-                    "BMI group": bmi_label,
-                    "Sadness and despair": sadness_label,
+                    "Household income levels": income_label,
+                    "BMI": bmi_label,
+                    "Sadness or despair": sadness_label,
                     "Body weight perception": body_label,
                     "Smoking status": smoking_label,
                     "Alcohol consumption": alcohol_label,
