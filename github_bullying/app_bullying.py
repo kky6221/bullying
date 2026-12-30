@@ -176,7 +176,7 @@ BMI = {"Underweight": 1, "Normal weight": 2, "Overweight": 3, "Obese": 4}[bmi_la
 sadness_label = st.selectbox("Sadness or despair", ["No", "Yes"])
 Sadness_and_despair = {"No": 0, "Yes": 1}[sadness_label]
 
-body_label = st.selectbox("Body weight perception", ["Underweight", "Normal", "Overweight"])
+body_label = st.selectbox("Body weight perception", ["Underweight", "Normal weight", "Overweight"])
 Body_weight_perception = {"Underweight": 1, "Normal weight": 2, "Overweight": 3}[body_label]
 
 smoking_label = st.selectbox("Smoking status", ["Non-smoker", "Smoker"])
